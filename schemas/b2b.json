@@ -1,0 +1,338 @@
+{
+  "$id": "https://thetribunl.com/rubric/b2b.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "B2B rubric b2b-0.1, frozen 2026-11-26. Scope: a business order an agent placed or checked. $25 per verdict, flat, any order size. The price is revisited after the first 50 B2B verdicts. Source: https://thetribunl.com/rubric/b2b",
+  "properties": {
+    "appeals": {
+      "description": "Either side can appeal within 48 hours of a verdict. A different model re-judges the work blind, without seeing the first verdict. The loser pays the appeal cost: $0.50. The second judgement is due within 24 hours. B2B appeals stay $0.50 until the next AppealEvaluator contract upgrade, when the decided $2.50 takes effect.",
+      "properties": {
+        "appealCostAfterContractUpgradeUsd": {
+          "const": 2.5,
+          "description": "Takes effect at the next AppealEvaluator contract upgrade."
+        },
+        "appealCostUsd": {
+          "const": 0.5
+        },
+        "secondJudgementDueHours": {
+          "const": 24
+        },
+        "windowHours": {
+          "const": 48
+        }
+      },
+      "type": "object"
+    },
+    "checkDefinitions": {
+      "const": [
+        {
+          "failsWhen": "An item the purchase order does not list fails the check. A quantity that differs from the purchase order fails the check. A substituted item fails this check unless the buyer accepted it in writing.",
+          "id": "order-items-match",
+          "passesWhen": "Every invoice line has a matching purchase order line with the same item description and the same quantity. Where the buyer accepted an adjusted invoice in writing, the adjusted invoice is the reference for the adjusted lines, and this check compares those lines against it, not the original purchase order. Lines the adjustment did not touch still compare against the purchase order. A partial delivery that passes delivery-confirmed under its adjusted-invoice rule also passes this check on the adjusted lines.",
+          "weight": 30
+        },
+        {
+          "failsWhen": "Price tolerance is exact to the cent on item prices and totals. Tax and currency rounding up to $1 is tolerated only when the breakdown is cited in the deliverable. Tax and shipping are separate lines, and each must match the quote. Where the quote states tax extra, the rate must be cited. Where the supplier issued a revised quote, the latest quote the buyer accepted in writing wins, and if no acceptance is shown the check fails. If the buyer does not provide the quote, the check fails closed. No baseline, no verdict. Figures are judged in the invoice currency. Where the quote and the invoice are in different currencies, the deliverable must cite the conversion rate and date, and the converted total must match exactly at that rate.",
+          "id": "price-recomputed",
+          "passesWhen": "Each line's unit price matches the quote exactly, each line total equals unit price times quantity, and the invoice total equals the sum of the lines plus the tax and shipping the brief states. A figure stated as exact must match its source exactly. A figure stated as approximate passes only if the quoted value rounds to it at the stated precision, the same rounding rule as the research rubric.",
+          "weight": 30
+        },
+        {
+          "failsWhen": "A partial delivery fails unless the invoice is adjusted and the buyer accepted the partial in writing. A tracking record showing delivered does not pass this check on its own. Proof needs a signed delivery note, a receiving record, or photos.",
+          "id": "delivery-confirmed",
+          "passesWhen": "The delivered quantities match the ordered quantities, the delivery date is on or before the agreed date in the brief, and the recorded condition matches what the brief specified (for example, undamaged, as packed). A delivery the proof does not cover fails the check. A partial delivery passes only when the invoice is adjusted to what actually arrived and the buyer accepted the partial in writing. Late delivery gets one business day of grace when the delivery evidence shows the carrier caused the delay, and no grace when the supplier shipped late.",
+          "weight": 20
+        },
+        {
+          "failsWhen": "If a document cannot be retrieved, the check fails and the detail names the document and the reason (not found, access denied, timeout). A check is never passed for lack of evidence.",
+          "id": "documents-live",
+          "passesWhen": "Every cited document is retrieved by the judge at judging time.",
+          "weight": 10
+        },
+        {
+          "failsWhen": "A discrepancy the deliverable does not mention fails the check, even if another check already caught the same mismatch. Silence about a mismatch is itself a failure.",
+          "id": "discrepancies-flagged",
+          "passesWhen": "Every discrepancy between the documents is flagged in the deliverable, or there are no discrepancies.",
+          "weight": 10
+        }
+      ],
+      "description": "The pass and fail rules for each check, as published.",
+      "items": {
+        "properties": {
+          "failsWhen": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "passesWhen": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "weight",
+          "passesWhen",
+          "failsWhen"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "checks": {
+      "description": "Five checks. Each check returns pass or fail, plus a detail string recording what the judge found. There is no third outcome. Weights sum to 100 and are used for the score shown in the bundle. The verdict rule is all-pass, so weights describe how close a reject was, they do not buy a pass.",
+      "items": {
+        "properties": {
+          "detail": {
+            "description": "What the judge found. Warnings and immaterial gaps go in the detail strings, which are part of the published evidence bundle.",
+            "type": "string"
+          },
+          "id": {
+            "enum": [
+              "order-items-match",
+              "price-recomputed",
+              "delivery-confirmed",
+              "documents-live",
+              "discrepancies-flagged"
+            ]
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "result",
+          "detail"
+        ],
+        "type": "object"
+      },
+      "maxItems": 5,
+      "minItems": 5,
+      "type": "array"
+    },
+    "evidenceSources": {
+      "const": [
+        {
+          "marker": "S1",
+          "proves": "What was ordered, items and quantities",
+          "source": "The purchase order"
+        },
+        {
+          "marker": "S2",
+          "proves": "The agreed unit prices and total",
+          "source": "The price quote"
+        },
+        {
+          "marker": "S3",
+          "proves": "What was charged",
+          "source": "The invoice"
+        },
+        {
+          "marker": "S4",
+          "proves": "Tracking record, signed receipt, or delivery photo",
+          "source": "The proof of delivery"
+        }
+      ],
+      "description": "The four standard sources. A job may cite extra sources, for example a revised quote [S5] or a supplier portal page [S6]. Extra sources are numbered in order and must be retrievable like the rest.",
+      "items": {
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "proves": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "marker",
+          "source",
+          "proves"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "frozen": {
+      "const": "2026-11-26",
+      "description": "Date this version was frozen."
+    },
+    "judgeInputs": {
+      "description": "The judge receives the job brief (the terms the provider agreed to: what was ordered, the agreed price, the delivery terms), the deliverable (the invoice, the purchase order, the price quote, and the delivery evidence, with citations), and access to the cited documents. The judge fetches each cited document itself. A citation the judge cannot retrieve is a failed document, not an excuse.",
+      "properties": {
+        "brief": {
+          "type": "string"
+        },
+        "citedDocuments": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "deliverable": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "materialityRule": {
+      "description": "A discrepancy is material if the buyer's decision to pay depends on it. A wrong item, a wrong quantity, a wrong price, a short delivery, or a late delivery is material. A typo in a delivery note that changes no figure and no date is immaterial. An immaterial gap is recorded in the check's detail but does not fail the check. A material gap fails the check. There is no minor fail.",
+      "properties": {
+        "immaterialGapFailsCheck": {
+          "const": false
+        },
+        "material": {
+          "const": "A discrepancy the buyer's decision to pay depends on."
+        },
+        "materialGapFailsCheck": {
+          "const": true
+        }
+      },
+      "type": "object"
+    },
+    "outOfScope": {
+      "const": [
+        "Judging whether the brief itself was a good brief. The judge judges the deliverable against the brief as written.",
+        "Judging the quality of the goods beyond what the order specified. A flour that bakes badly but matches the order is not a rubric failure.",
+        "Judging whether the buyer got a good price. The rubric checks the charged price against the agreed price, not against the market.",
+        "Legal disputes, chargebacks, or refunds. The verdict is evidence for the buyer, not a settlement.",
+        "Recurring or subscription orders. One order, one verdict. A standing order is a watching job, not a b2b-0.1 job.",
+        "Subjective or creative work. Always out of scope."
+      ],
+      "description": "What this rubric does not judge.",
+      "type": "array"
+    },
+    "roundingRule": {
+      "description": "Price tolerance is exact to the cent on item prices and totals. Tax and currency rounding up to $1 is tolerated only when the breakdown is cited in the deliverable. A figure stated as exact must match its source exactly. A figure stated as approximate passes only if the quoted value rounds to it at the stated precision, the same rounding rule as the research rubric.",
+      "properties": {
+        "exactMustMatchExactly": {
+          "const": true
+        },
+        "taxAndCurrencyRoundingToleranceUsd": {
+          "const": 1,
+          "description": "Tolerated only when the breakdown is cited in the deliverable."
+        }
+      },
+      "type": "object"
+    },
+    "rubricId": {
+      "const": "b2b"
+    },
+    "rubricVersion": {
+      "const": "b2b-0.1",
+      "description": "Any change to a check, a pass rule, the materiality rule, the rounding rule, or the verdict rule increments the version and is recorded with its date. Old bundles stay valid under the version that judged them."
+    },
+    "scope": {
+      "const": "B2B procurement verification for business orders of any size.",
+      "description": "An agent placed or checked a business order, and the buyer wants to know whether the paperwork adds up. The buyer ordered goods at an agreed price, for delivery on an agreed date. The agent's deliverable is the paper trail: the purchase order, the price quote, the invoice, and the proof that the goods arrived. The judge reads those four documents and answers three questions. Did the invoice charge for what was actually ordered? Did the price charged match the price that was agreed? Did the goods arrive as specified, on time and in the right condition? If all three answers are yes, the verdict is complete. If any one is no, the verdict is reject. The judge does not decide whether the goods are good quality beyond what the order specified. It does not decide whether the buyer got a good deal. It does not move money, hold funds, or settle arguments. It checks the paperwork against the paperwork, and publishes what it found."
+    },
+    "scoring": {
+      "description": "The bundle carries a score out of 100, the sum of the weights of the checks that passed. The score is descriptive only. A reject at 90 out of 100, where one check failed, is still a reject. The score exists so the buyer can see how close the job was, and so an appeal can point at the exact check in dispute.",
+      "properties": {
+        "maxScore": {
+          "const": 100
+        },
+        "scoreIsDescriptiveOnly": {
+          "const": true
+        }
+      },
+      "type": "object"
+    },
+    "verdict": {
+      "description": "The judge's signed answer, with the evidence bundle attached. The bundle carries the checks with id, result, and detail, the score out of 100, and the rubric version.",
+      "enum": [
+        "complete",
+        "reject"
+      ]
+    },
+    "verdictPriceUsd": {
+      "const": 25,
+      "description": "Flat $25 per verdict, any order size. The price is revisited after the first 50 B2B verdicts."
+    },
+    "verdictRule": {
+      "description": "Complete if and only if all five checks pass. Reject if any check fails. There is no partial verdict, no complete with warnings. Warnings and immaterial gaps go in the check detail strings, which are part of the published evidence bundle. A borderline result means one check failed on a small variance, for example a price difference of a few cents on a large order, or a delivery one day late with the goods complete and undamaged. The verdict is still reject, because the rubric is all-pass. Small variances pass only inside the decided tolerance: tax and currency rounding up to $1 with the breakdown cited, and one business day of carrier-caused late delivery. The tolerance is set by the decided rules, not by softening the verdict rule.",
+      "properties": {
+        "completeRequires": {
+          "const": "All five checks pass."
+        },
+        "verdict": {
+          "enum": [
+            "complete",
+            "reject"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "workedExamples": {
+      "const": [
+        {
+          "brief": "A bakery orders 40 cases of bread flour from a supplier. Quote: $28.50 per case, $1,140.00 total, delivery by 12 November 2026, undamaged. The purchase order lists 40 cases of bread flour. The quote states $28.50 per case, $1,140.00 total. The invoice charges 40 cases at $28.50, line total $1,140.00, invoice total $1,140.00, no tax, no shipping. The proof of delivery is a signed receipt dated 11 November 2026 for 40 cases, condition recorded as undamaged. The deliverable flags no discrepancies and lists none.",
+          "failingChecks": [],
+          "name": "Example 1: complete",
+          "score": 100,
+          "verdict": "complete"
+        },
+        {
+          "brief": "A dental clinic orders 12 boxes of nitrile gloves. Quote: $42.00 per box, $504.00 total, delivery by 14 November 2026. The purchase order lists 12 boxes. The quote states $42.00 per box, $504.00 total. The invoice charges 12 boxes at $46.20 per box, line total $554.40, invoice total $554.40. The proof of delivery is a signed receipt dated 14 November 2026 for 10 boxes. The deliverable states the invoice total as $554.40 and the delivery as received, and mentions no discrepancy.",
+          "failingChecks": [
+            "price-recomputed",
+            "delivery-confirmed",
+            "discrepancies-flagged"
+          ],
+          "name": "Example 2: reject",
+          "score": 40,
+          "verdict": "reject"
+        }
+      ],
+      "description": "Worked examples as published. Example 1 is a complete verdict with score 100; example 2 is a reject verdict with score 40.",
+      "items": {
+        "properties": {
+          "brief": {
+            "type": "string"
+          },
+          "failingChecks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "score": {
+            "type": "integer"
+          },
+          "verdict": {
+            "enum": [
+              "complete",
+              "reject"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "verdict",
+          "score"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "rubricVersion",
+    "checks",
+    "verdict"
+  ],
+  "title": "Tribunl B2B procurement rubric",
+  "type": "object"
+}
