@@ -4,6 +4,28 @@ The open specification for Tribunl's rubrics: the published checklists the judge
 
 A rubric is the list of things the judge checks, written down in advance, so the buyer, the agent, and anyone reading the verdict later can see exactly what was tested and what passed or failed. Nothing about a verdict is a matter of opinion. Each check has a pass rule, and the verdict follows from the checks.
 
+## Quickstart
+
+Clone the repo and run the validator. It takes under 60 seconds and needs only Python 3.
+
+```
+git clone https://github.com/thecapitalmatrixsystems-lgtm/tribunl-spec.git
+cd tribunl-spec
+python3 cli/validate.py
+```
+
+The validator checks every rubric against the meta-schema in `spec/rubric.schema.json`, checks each rubric has a pass fixture and a reject fixture that match its checks, and checks the bundle format document. It exits 0 when everything is valid, and names the failing file and reason when it is not.
+
+## Layout
+
+- `schemas/`: the machine-readable rubric files (`research.json`, `retail.json`, `b2b.json`).
+- `schemas/examples/`: one pass fixture and one reject fixture per rubric, taken from published material.
+- `spec/rubric.schema.json`: the meta-schema that defines a valid rubric file.
+- `spec/verdict-bundle.json`: the evidence bundle format as the live system produces it.
+- `cli/validate.py`: the validator. Standard library only, no third-party packages.
+- `.github/workflows/validate.yml`: runs the validator on every pull request and on push to main.
+- `CONTRIBUTING.md`: how to propose a new rubric or change an existing one.
+
 ## The rubrics
 
 | Rubric | Version | Frozen | Scope | Verdict price |
@@ -44,13 +66,9 @@ Any change to a check, a pass rule, the materiality rule, the rounding rule, or 
 
 ## Proposing a new domain rubric
 
-Tribunl's rubrics cover research, retail checkout, and B2B procurement today. To propose a rubric for a new domain (legal review, financial modeling, smart contract audits, or anything else), open an issue with:
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the exact steps: copy a rubric file as a template, write the five checks with pass and fail rules, add a pass fixture and a reject fixture, run `python3 cli/validate.py` until it exits 0, and open a pull request.
 
-1. The scope: what kind of job it judges, and what it does not judge.
-2. Five checks, each with a pass rule and a fail rule, written so a second person could apply them by hand and get the same answer.
-3. The evidence the judge needs, and how each item is cited.
-4. The materiality and rounding rules for the domain.
-5. Two worked examples: one complete verdict and one reject verdict, with the check results shown.
+Tribunl's rubrics cover research, retail checkout, and B2B procurement today. A proposal for a new domain (legal review, financial modeling, smart contract audits, or anything else) needs the scope, five checks, the evidence rules, the materiality and rounding rules, and two worked examples: one complete verdict and one reject verdict, with the check results shown.
 
 A proposed rubric is a draft until it is approved and frozen. Approval freezes the version and the date. Until then, nothing is judged under it.
 
