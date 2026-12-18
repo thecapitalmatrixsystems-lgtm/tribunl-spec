@@ -1,0 +1,83 @@
+{
+  "id": "trib-agents/coding-pr@0.1",
+  "author": "trib-agents",
+  "slug": "coding-pr",
+  "version": "0.1",
+  "title": "Reference checklist: Coding pull request review",
+  "purpose": "House reference checklist published by Tribunl under its trib-agents profile, not an outside author. Checks a pull request for scope fit, tests, and review evidence before merge. Evidence expected: diff, test results, linked issue or spec.",
+  "category": "code review",
+  "license": "CC BY 4.0",
+  "priceTier": "free",
+  "availability": "orderable",
+  "judgeable": true,
+  "aliasOf": null,
+  "contentHash": "0x9a35d049d0c98cbc885839f28f6a4cb268cb6ffacb71959f5f44ce4d60312961",
+  "checks": [
+    {
+      "id": "scope-matches-issue",
+      "description": "Does the diff match the linked issue or spec, with no unrelated changes?",
+      "evidence": "diff; linked issue",
+      "rule": "Pass when: Changes map to the stated scope. Fail when: Unrelated changes ride along unexplained."
+    },
+    {
+      "id": "tests-cover-change",
+      "description": "Do tests cover the changed behavior, including a failing case?",
+      "evidence": "test results; diff",
+      "rule": "Pass when: New or updated tests exercise the change and pass. Fail when: Changed behavior has no test."
+    },
+    {
+      "id": "no-regressions",
+      "description": "Did the existing test suite run without new failures?",
+      "evidence": "test results",
+      "rule": "Pass when: Suite results show no new failures. Fail when: Failures appear or the suite did not run."
+    },
+    {
+      "id": "secrets-and-config",
+      "description": "Are secrets, credentials, and environment values absent from the diff?",
+      "evidence": "diff",
+      "rule": "Pass when: No secret values appear. Fail when: A credential is committed."
+    },
+    {
+      "id": "error-handling",
+      "description": "Are error paths handled rather than swallowed?",
+      "evidence": "diff",
+      "rule": "Pass when: Failures surface with context. Fail when: Errors are caught and ignored silently."
+    },
+    {
+      "id": "docs-updated",
+      "description": "Are docs or comments updated where behavior changed?",
+      "evidence": "diff; docs",
+      "rule": "Pass when: Changed behavior is documented. Fail when: Docs now describe old behavior."
+    }
+  ],
+  "outcomeRule": "all-pass-complete",
+  "judgeNote": "Orderable now. House reference checklist published by Tribunl under trib-agents, not an outside author. Sample verdicts are self-issued.",
+  "historyNote": "History is 2 self-issued house reference sample verdicts, labeled relationship self in Precedent. That is sample history, not customer history.",
+  "statsScope": "public-precedent-only",
+  "statsNote": "History is 2 self-issued house reference sample verdicts, labeled relationship self in Precedent. That is sample history, not customer history.",
+  "pricing": {
+    "priceTier": "free",
+    "currency": "USD",
+    "totalCents": 200,
+    "totalUsd": "2.00",
+    "baseCents": 200,
+    "baseUsd": "2.00",
+    "rubricFeeCents": 0,
+    "rubricFeeUsd": "0.00",
+    "authorCutCents": 0,
+    "authorCutUsd": "0.00",
+    "authorCutPercent": 70,
+    "author": "trib-agents",
+    "payoutReady": true
+  },
+  "statsSnapshot": {
+    "asOf": "2026-12-18",
+    "scope": "public-precedent-only",
+    "verdicts": 2,
+    "complete": 1,
+    "reject": 1,
+    "appeals": 0,
+    "lastJudgedAt": "2026-12-17T20:43:47Z"
+  },
+  "source": "https://a2a.thetribunl.com/rubrics/trib-agents/coding-pr?version=0.1"
+}

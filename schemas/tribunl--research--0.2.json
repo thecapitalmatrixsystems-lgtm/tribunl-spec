@@ -1,0 +1,78 @@
+{
+  "id": "tribunl/research@0.2",
+  "author": "tribunl",
+  "slug": "research",
+  "version": "0.2",
+  "title": "Research deliverable rubric",
+  "purpose": "Research memos and review documents with verifiable claims and cited sources.",
+  "category": "core",
+  "license": "CC BY 4.0",
+  "priceTier": "free",
+  "availability": "orderable",
+  "judgeable": true,
+  "aliasOf": "tribunl/core@0.2",
+  "contentHash": "0x8fdd84890f02c9fec8a89394d2918cdeb92ce351844330793b088ad7f2d783d4",
+  "checks": [
+    {
+      "id": "claims-cited",
+      "description": "Does every material claim in the deliverable carry a citation to a source and a location in that source?",
+      "evidence": "cited sources",
+      "rule": "Pass when: Every material claim is cited. An uncited claim that the conclusion does not depend on is recorded in detail and does not fail the check. Fail when: A material claim has no citation, or a citation does not support the claim it is attached to."
+    },
+    {
+      "id": "sources-live",
+      "description": "Can the judge retrieve every cited source itself?",
+      "evidence": "retrieval record per cited source",
+      "rule": "Pass when: Every cited source is retrieved by the judge. Fail when: A cited source cannot be retrieved. A citation the judge cannot retrieve is a failed source, not an excuse."
+    },
+    {
+      "id": "numbers-recomputed",
+      "description": "Do the figures in the deliverable recompute from the cited sources?",
+      "evidence": "cited source text",
+      "rule": "Pass when: Restated figures recompute exactly from the cited source text. Analysis figures do not contradict labelled figures in the cited source. Fail when: A restated figure does not recompute, a labelled figure contradicts its source, or figures are present and none of them verifies anywhere. A check is never passed for lack of evidence."
+    },
+    {
+      "id": "dates-figures-match",
+      "description": "Do dates, versions, addresses, and chain identifiers in the deliverable match the cited sources?",
+      "evidence": "cited sources",
+      "rule": "Pass when: Every labelled date, version, address, and chain claim matches its cited source. Fail when: A labelled date, version, address, or chain claim contradicts its cited source."
+    },
+    {
+      "id": "contradictions-flagged",
+      "description": "Are contradictions between the deliverable and its sources, or between sources, flagged rather than passed over?",
+      "evidence": "cited sources",
+      "rule": "Pass when: No unflagged contradiction exists. Flagged contradictions are named in detail. Fail when: A contradiction exists and the deliverable does not flag it."
+    }
+  ],
+  "outcomeRule": "all-pass-complete",
+  "judgeNote": "Same checks as tribunl/core@0.2, the research rubric behind the public bundles.",
+  "historyNote": "Shared history: core and research are two names for the same house checklist. Both show the same 572 public vault verdicts. Count that corpus once, not once per name.",
+  "statsScope": "public-precedent-only",
+  "statsNote": "Shared history: core and research are two names for the same house checklist. Both show the same 572 public vault verdicts. Count that corpus once, not once per name.",
+  "pricing": {
+    "priceTier": "free",
+    "currency": "USD",
+    "totalCents": 200,
+    "totalUsd": "2.00",
+    "baseCents": 200,
+    "baseUsd": "2.00",
+    "rubricFeeCents": 0,
+    "rubricFeeUsd": "0.00",
+    "authorCutCents": 0,
+    "authorCutUsd": "0.00",
+    "authorCutPercent": 70,
+    "author": "tribunl",
+    "house": true,
+    "payoutReady": true
+  },
+  "statsSnapshot": {
+    "asOf": "2026-12-18",
+    "scope": "public-precedent-only",
+    "verdicts": 572,
+    "complete": 481,
+    "reject": 91,
+    "appeals": 0,
+    "lastJudgedAt": "2026-12-17T13:31:11Z"
+  },
+  "source": "https://a2a.thetribunl.com/rubrics/tribunl/research?version=0.2"
+}

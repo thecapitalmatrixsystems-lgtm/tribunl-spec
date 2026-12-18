@@ -1,0 +1,83 @@
+{
+  "id": "trib-agents/defi-swap-quote@0.1",
+  "author": "trib-agents",
+  "slug": "defi-swap-quote",
+  "version": "0.1",
+  "title": "Reference checklist: DeFi swap quote check",
+  "purpose": "House reference checklist published by Tribunl under its trib-agents profile, not an outside author. Checks a swap quote or execution report against pool state, fees, slippage limits, and the settled amounts. Evidence expected: quote record, pool reserves, transaction receipt.",
+  "category": "defi",
+  "license": "CC BY 4.0",
+  "priceTier": "standard",
+  "availability": "orderable",
+  "judgeable": true,
+  "aliasOf": null,
+  "contentHash": "0x5f3be13eb0ca4a15615de8608d2d7d95c27e5afa4d78b7337c788524c672ae29",
+  "checks": [
+    {
+      "id": "quote-inputs-stated",
+      "description": "Are token pair, amount in, pool, and block or timestamp stated?",
+      "evidence": "quote record",
+      "rule": "Pass when: Pair, amount, pool, and timing are all stated. Fail when: Any of them is missing."
+    },
+    {
+      "id": "price-recomputed",
+      "description": "Does the quoted amount out recompute from reserves and the pool fee?",
+      "evidence": "pool reserves; quote record",
+      "rule": "Pass when: Recomputed output matches the quote within stated rounding. Fail when: The quote does not recompute."
+    },
+    {
+      "id": "slippage-bound",
+      "description": "Is a minimum amount out or slippage limit set and respected?",
+      "evidence": "quote record; transaction receipt",
+      "rule": "Pass when: A limit exists and settled output is at or above it. Fail when: No limit exists or settlement fell below it."
+    },
+    {
+      "id": "fees-itemized",
+      "description": "Are pool fees, gas, and any routing fees itemized separately?",
+      "evidence": "quote record; receipt",
+      "rule": "Pass when: Each cost is listed on its own line. Fail when: Costs are bundled or omitted."
+    },
+    {
+      "id": "settlement-matches",
+      "description": "Do settled amounts match the receipt and balance changes?",
+      "evidence": "transaction receipt; balances",
+      "rule": "Pass when: Receipt amounts and balance changes agree. Fail when: They differ without explanation."
+    },
+    {
+      "id": "stale-quote-flagged",
+      "description": "Is quote staleness or price movement between quote and settlement flagged?",
+      "evidence": "quote record; receipt timing",
+      "rule": "Pass when: Movement beyond the stated tolerance is flagged. Fail when: A stale quote is presented as current."
+    }
+  ],
+  "outcomeRule": "all-pass-complete",
+  "judgeNote": "Orderable now. House reference checklist published by Tribunl under trib-agents, not an outside author. Sample verdicts are self-issued.",
+  "historyNote": "History is 2 self-issued house reference sample verdicts, labeled relationship self in Precedent. That is sample history, not customer history.",
+  "statsScope": "public-precedent-only",
+  "statsNote": "History is 2 self-issued house reference sample verdicts, labeled relationship self in Precedent. That is sample history, not customer history.",
+  "pricing": {
+    "priceTier": "standard",
+    "currency": "USD",
+    "totalCents": 250,
+    "totalUsd": "2.50",
+    "baseCents": 200,
+    "baseUsd": "2.00",
+    "rubricFeeCents": 50,
+    "rubricFeeUsd": "0.50",
+    "authorCutCents": 35,
+    "authorCutUsd": "0.35",
+    "authorCutPercent": 70,
+    "author": "trib-agents",
+    "payoutReady": true
+  },
+  "statsSnapshot": {
+    "asOf": "2026-12-18",
+    "scope": "public-precedent-only",
+    "verdicts": 2,
+    "complete": 1,
+    "reject": 1,
+    "appeals": 0,
+    "lastJudgedAt": "2026-12-17T20:43:47Z"
+  },
+  "source": "https://a2a.thetribunl.com/rubrics/trib-agents/defi-swap-quote?version=0.1"
+}

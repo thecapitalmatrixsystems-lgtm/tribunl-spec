@@ -1,0 +1,78 @@
+{
+  "id": "tribunl/retail@retail-0.1",
+  "author": "tribunl",
+  "slug": "retail",
+  "version": "retail-0.1",
+  "title": "Retail checkout verification rubric",
+  "purpose": "A retail order checked against its listing, order confirmation, tracking record, and delivery proof.",
+  "category": "retail",
+  "license": "CC BY 4.0",
+  "priceTier": "free",
+  "availability": "orderable",
+  "judgeable": true,
+  "aliasOf": null,
+  "contentHash": "0xc42fb028f44512728f6eaf2e7cea986766632c31a6a5818f44efa06191b14339",
+  "checks": [
+    {
+      "id": "evidence-cited-and-live",
+      "description": "Is every material claim cited, and can the judge retrieve every cited source?",
+      "evidence": "listing; order confirmation; tracking record; delivery proof",
+      "rule": "Pass when: Every material claim is cited and every cited source is retrieved. Fail when: A material claim is uncited or a cited source cannot be retrieved."
+    },
+    {
+      "id": "product-as-listed",
+      "description": "Is the delivered product the product, variant, and seller that were listed?",
+      "evidence": "listing; delivery proof",
+      "rule": "Pass when: Product, variant, and seller match the listing, compared case-insensitively with whitespace collapsed. Fail when: Product, variant, or seller differs from the listing."
+    },
+    {
+      "id": "price-as-charged",
+      "description": "Does the charged price recompute from the listed price and the cited tax and shipping breakdown?",
+      "evidence": "listing; order confirmation",
+      "rule": "Pass when: The charged total recomputes within a 1.00 USD tolerance, and any tolerated difference has its breakdown cited. Fail when: The charged total differs by more than the tolerance, or a tolerated difference has no cited breakdown."
+    },
+    {
+      "id": "shipping-as-promised",
+      "description": "Did shipping meet the promise made at checkout?",
+      "evidence": "order confirmation; tracking record",
+      "rule": "Pass when: Delivery occurred within the promised window, with one grace day. Fail when: Delivery missed the promised window by more than one grace day, or no delivery record exists."
+    },
+    {
+      "id": "discrepancies-flagged",
+      "description": "Are discrepancies between the documents flagged rather than passed over?",
+      "evidence": "all cited documents",
+      "rule": "Pass when: No unflagged discrepancy exists between listing, confirmation, tracking, and delivery proof. Fail when: A discrepancy exists and is not flagged."
+    }
+  ],
+  "outcomeRule": "all-pass-complete",
+  "judgeNote": "Judgeable now: name rubric tribunl/retail@retail-0.1, or jobType retail. Normal $2 price, trials cover it.",
+  "historyNote": "No public Precedent verdicts yet. This checklist is live and orderable. Customer verdicts are private and are not counted here, so zero is not a claim that none were judged. Read the checks before ordering.",
+  "statsScope": "public-precedent-only",
+  "statsNote": "No public Precedent verdicts yet. This checklist is live and orderable. Customer verdicts are private and are not counted here, so zero is not a claim that none were judged. Read the checks before ordering.",
+  "pricing": {
+    "priceTier": "free",
+    "currency": "USD",
+    "totalCents": 200,
+    "totalUsd": "2.00",
+    "baseCents": 200,
+    "baseUsd": "2.00",
+    "rubricFeeCents": 0,
+    "rubricFeeUsd": "0.00",
+    "authorCutCents": 0,
+    "authorCutUsd": "0.00",
+    "authorCutPercent": 70,
+    "author": "tribunl",
+    "house": true,
+    "payoutReady": true
+  },
+  "statsSnapshot": {
+    "asOf": "2026-12-18",
+    "scope": "public-precedent-only",
+    "verdicts": 0,
+    "complete": 0,
+    "reject": 0,
+    "appeals": 0,
+    "lastJudgedAt": null
+  },
+  "source": "https://a2a.thetribunl.com/rubrics/tribunl/retail?version=retail-0.1"
+}

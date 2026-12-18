@@ -1,0 +1,78 @@
+{
+  "id": "tribunl/b2b@b2b-0.1",
+  "author": "tribunl",
+  "slug": "b2b",
+  "version": "b2b-0.1",
+  "title": "B2B procurement verification rubric",
+  "purpose": "A business order checked against its purchase order, price quote, invoice, and proof of delivery.",
+  "category": "b2b",
+  "license": "CC BY 4.0",
+  "priceTier": "free",
+  "availability": "orderable",
+  "judgeable": true,
+  "aliasOf": null,
+  "contentHash": "0x4bd8ae1b0b08ec326825f13cecc52d7874d0b0d615c22d886fe474e20801265e",
+  "checks": [
+    {
+      "id": "order-items-match",
+      "description": "Do the invoiced and delivered items match the purchase order?",
+      "evidence": "purchase order; invoice; proof of delivery",
+      "rule": "Pass when: Items, variants, and quantities match the purchase order. Fail when: An item, variant, or quantity differs from the purchase order."
+    },
+    {
+      "id": "price-recomputed",
+      "description": "Does the invoiced total recompute from the latest buyer-accepted quote?",
+      "evidence": "price quote; invoice",
+      "rule": "Pass when: The invoiced total recomputes from the accepted quote within a 1.00 USD tolerance with any breakdown cited. Fail when: The invoiced total differs by more than the tolerance, or no buyer-accepted quote exists to recompute from."
+    },
+    {
+      "id": "delivery-confirmed",
+      "description": "Is delivery confirmed by a proof of delivery?",
+      "evidence": "proof of delivery",
+      "rule": "Pass when: A proof of delivery exists: a signed note, a receiving record, or photos. Fail when: No proof of delivery exists."
+    },
+    {
+      "id": "documents-live",
+      "description": "Can the judge retrieve every cited document?",
+      "evidence": "retrieval record per cited document",
+      "rule": "Pass when: Every cited document is retrieved by the judge. Fail when: A cited document cannot be retrieved."
+    },
+    {
+      "id": "discrepancies-flagged",
+      "description": "Are discrepancies between the documents flagged rather than passed over?",
+      "evidence": "all cited documents",
+      "rule": "Pass when: No unflagged discrepancy exists between purchase order, quote, invoice, and proof of delivery. Fail when: A discrepancy exists and is not flagged."
+    }
+  ],
+  "outcomeRule": "all-pass-complete",
+  "judgeNote": "Judgeable now: name rubric tribunl/b2b@b2b-0.1, or jobType b2b. $25 flat price, never a trial.",
+  "historyNote": "No public Precedent verdicts yet. This checklist is live and orderable. Customer verdicts are private and are not counted here, so zero is not a claim that none were judged. Read the checks before ordering.",
+  "statsScope": "public-precedent-only",
+  "statsNote": "No public Precedent verdicts yet. This checklist is live and orderable. Customer verdicts are private and are not counted here, so zero is not a claim that none were judged. Read the checks before ordering.",
+  "pricing": {
+    "priceTier": "free",
+    "currency": "USD",
+    "totalCents": 2500,
+    "totalUsd": "25.00",
+    "baseCents": 2500,
+    "baseUsd": "25.00",
+    "rubricFeeCents": 0,
+    "rubricFeeUsd": "0.00",
+    "authorCutCents": 0,
+    "authorCutUsd": "0.00",
+    "authorCutPercent": 70,
+    "author": "tribunl",
+    "house": true,
+    "payoutReady": true
+  },
+  "statsSnapshot": {
+    "asOf": "2026-12-18",
+    "scope": "public-precedent-only",
+    "verdicts": 0,
+    "complete": 0,
+    "reject": 0,
+    "appeals": 0,
+    "lastJudgedAt": null
+  },
+  "source": "https://a2a.thetribunl.com/rubrics/tribunl/b2b?version=b2b-0.1"
+}

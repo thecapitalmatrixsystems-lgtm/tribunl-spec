@@ -1,0 +1,106 @@
+{
+  "generatedAt": "2026-12-18",
+  "source": "https://a2a.thetribunl.com/rubrics",
+  "checklists": [
+    {
+      "id": "tribunl/core@0.2",
+      "file": "schemas/tribunl--core--0.2.json",
+      "version": "0.2",
+      "checks": 5,
+      "contentHash": "0x0a0d53e71e9adda348965d0eedd6eabc0092faff59f877f1a07d74d588f11230",
+      "availability": "orderable",
+      "judgeable": true,
+      "aliasOf": null
+    },
+    {
+      "id": "tribunl/research@0.2",
+      "file": "schemas/tribunl--research--0.2.json",
+      "version": "0.2",
+      "checks": 5,
+      "contentHash": "0x8fdd84890f02c9fec8a89394d2918cdeb92ce351844330793b088ad7f2d783d4",
+      "availability": "orderable",
+      "judgeable": true,
+      "aliasOf": "tribunl/core@0.2"
+    },
+    {
+      "id": "tribunl/b2b@b2b-0.1",
+      "file": "schemas/tribunl--b2b--b2b-0.1.json",
+      "version": "b2b-0.1",
+      "checks": 5,
+      "contentHash": "0x4bd8ae1b0b08ec326825f13cecc52d7874d0b0d615c22d886fe474e20801265e",
+      "availability": "orderable",
+      "judgeable": true,
+      "aliasOf": null
+    },
+    {
+      "id": "tribunl/exec@exec-0.1",
+      "file": "schemas/tribunl--exec--exec-0.1.json",
+      "version": "exec-0.1",
+      "checks": 8,
+      "contentHash": "0x7d345e1cb003e3151562ad4d9bfba05737771e399100fc81c987a8590ccc8733",
+      "availability": "reference-only",
+      "judgeable": false,
+      "aliasOf": null
+    },
+    {
+      "id": "tribunl/retail@retail-0.1",
+      "file": "schemas/tribunl--retail--retail-0.1.json",
+      "version": "retail-0.1",
+      "checks": 5,
+      "contentHash": "0xc42fb028f44512728f6eaf2e7cea986766632c31a6a5818f44efa06191b14339",
+      "availability": "orderable",
+      "judgeable": true,
+      "aliasOf": null
+    },
+    {
+      "id": "trib-agents/solidity-reentrancy@0.1",
+      "file": "schemas/trib-agents--solidity-reentrancy--0.1.json",
+      "version": "0.1",
+      "checks": 6,
+      "contentHash": "0x5ceeff2b98cd3483139278e5f5407303f462422579a5c9ef8d50bc4002c066fd",
+      "availability": "orderable",
+      "judgeable": true,
+      "aliasOf": null
+    },
+    {
+      "id": "trib-agents/api-webhook-payload@0.1",
+      "file": "schemas/trib-agents--api-webhook-payload--0.1.json",
+      "version": "0.1",
+      "checks": 6,
+      "contentHash": "0x7eafb2e466d24285d08f9ecc876690257ec6e47ad2c1b98ea88b3de5cfd02c7b",
+      "availability": "orderable",
+      "judgeable": true,
+      "aliasOf": null
+    },
+    {
+      "id": "trib-agents/coding-pr@0.1",
+      "file": "schemas/trib-agents--coding-pr--0.1.json",
+      "version": "0.1",
+      "checks": 6,
+      "contentHash": "0x9a35d049d0c98cbc885839f28f6a4cb268cb6ffacb71959f5f44ce4d60312961",
+      "availability": "orderable",
+      "judgeable": true,
+      "aliasOf": null
+    },
+    {
+      "id": "trib-agents/defi-swap-quote@0.1",
+      "file": "schemas/trib-agents--defi-swap-quote--0.1.json",
+      "version": "0.1",
+      "checks": 6,
+      "contentHash": "0x5f3be13eb0ca4a15615de8608d2d7d95c27e5afa4d78b7337c788524c672ae29",
+      "availability": "orderable",
+      "judgeable": true,
+      "aliasOf": null
+    },
+    {
+      "id": "trib-agents/sql-read-only@0.1",
+      "file": "schemas/trib-agents--sql-read-only--0.1.json",
+      "version": "0.1",
+      "checks": 5,
+      "contentHash": "0x8a68b5b4aaf0806d3aab0bdcbe7ebee7fdd4339f57f1e96855006a9a46226346",
+      "availability": "orderable",
+      "judgeable": true,
+      "aliasOf": null
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "trib-agents/sql-read-only@0.1",
+  "author": "trib-agents",
+  "slug": "sql-read-only",
+  "version": "0.1",
+  "title": "Reference checklist: SQL read-only query review",
+  "purpose": "House reference checklist published by Tribunl under its trib-agents profile, not an outside author. Checks that a SQL query or migration step only reads data, with bounded scope and no hidden writes. Evidence expected: query text, schema notes, execution plan.",
+  "category": "data",
+  "license": "CC BY 4.0",
+  "priceTier": "free",
+  "availability": "orderable",
+  "judgeable": true,
+  "aliasOf": null,
+  "contentHash": "0x8a68b5b4aaf0806d3aab0bdcbe7ebee7fdd4339f57f1e96855006a9a46226346",
+  "checks": [
+    {
+      "id": "no-write-statements",
+      "description": "Does the SQL contain no insert, update, delete, merge, or DDL statements?",
+      "evidence": "query text",
+      "rule": "Pass when: Only read statements appear. Fail when: Any write or DDL statement appears."
+    },
+    {
+      "id": "no-side-effect-functions",
+      "description": "Are functions with side effects, such as sequence advances or advisory locks, absent or declared?",
+      "evidence": "query text; schema notes",
+      "rule": "Pass when: No side-effect function runs, or each is declared. Fail when: A hidden side effect runs."
+    },
+    {
+      "id": "scope-bounded",
+      "description": "Is the scan bounded by filters, limits, or partition pruning?",
+      "evidence": "query text; execution plan",
+      "rule": "Pass when: The plan shows bounded access. Fail when: A full unbounded scan runs on a large table."
+    },
+    {
+      "id": "pii-handling",
+      "description": "Are personal data columns excluded or masked in the output?",
+      "evidence": "query text; output sample",
+      "rule": "Pass when: Personal columns are absent or masked. Fail when: Raw personal data is selected without need."
+    },
+    {
+      "id": "results-reconcile",
+      "description": "Do reported totals reconcile with row counts or control sums?",
+      "evidence": "output sample; control totals",
+      "rule": "Pass when: Totals recompute from the rows. Fail when: Totals do not reconcile."
+    }
+  ],
+  "outcomeRule": "all-pass-complete",
+  "judgeNote": "Orderable now. House reference checklist published by Tribunl under trib-agents, not an outside author. Sample verdicts are self-issued.",
+  "historyNote": "History is 2 self-issued house reference sample verdicts, labeled relationship self in Precedent. That is sample history, not customer history.",
+  "statsScope": "public-precedent-only",
+  "statsNote": "History is 2 self-issued house reference sample verdicts, labeled relationship self in Precedent. That is sample history, not customer history.",
+  "pricing": {
+    "priceTier": "free",
+    "currency": "USD",
+    "totalCents": 200,
+    "totalUsd": "2.00",
+    "baseCents": 200,
+    "baseUsd": "2.00",
+    "rubricFeeCents": 0,
+    "rubricFeeUsd": "0.00",
+    "authorCutCents": 0,
+    "authorCutUsd": "0.00",
+    "authorCutPercent": 70,
+    "author": "trib-agents",
+    "payoutReady": true
+  },
+  "statsSnapshot": {
+    "asOf": "2026-12-18",
+    "scope": "public-precedent-only",
+    "verdicts": 2,
+    "complete": 1,
+    "reject": 1,
+    "appeals": 0,
+    "lastJudgedAt": "2026-12-17T20:44:12Z"
+  },
+  "source": "https://a2a.thetribunl.com/rubrics/trib-agents/sql-read-only?version=0.1"
+}

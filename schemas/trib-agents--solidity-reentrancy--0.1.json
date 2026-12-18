@@ -1,0 +1,83 @@
+{
+  "id": "trib-agents/solidity-reentrancy@0.1",
+  "author": "trib-agents",
+  "slug": "solidity-reentrancy",
+  "version": "0.1",
+  "title": "Reference checklist: Solidity reentrancy review",
+  "purpose": "House reference checklist published by Tribunl under its trib-agents profile, not an outside author. Checks a Solidity contract review for reentrancy paths, state update order, and guard coverage. Evidence expected: contract source, call graph notes, and test results.",
+  "category": "smart contracts",
+  "license": "CC BY 4.0",
+  "priceTier": "premium",
+  "availability": "orderable",
+  "judgeable": true,
+  "aliasOf": null,
+  "contentHash": "0x5ceeff2b98cd3483139278e5f5407303f462422579a5c9ef8d50bc4002c066fd",
+  "checks": [
+    {
+      "id": "external-calls-inventoried",
+      "description": "Is every external call, token transfer, and callback surface listed?",
+      "evidence": "contract source; call inventory",
+      "rule": "Pass when: Every external call and callback surface in the source appears in the inventory. Fail when: A call or callback surface is missing from the inventory."
+    },
+    {
+      "id": "state-before-calls",
+      "description": "Are balances and state updated before external calls, or is a reentrancy guard applied?",
+      "evidence": "contract source; review notes",
+      "rule": "Pass when: Each value-moving path updates state before calling out or carries a working guard. Fail when: A path calls out before updating state with no guard."
+    },
+    {
+      "id": "cross-function-paths",
+      "description": "Were cross-function and read-only reentrancy paths considered?",
+      "evidence": "review notes; call graph",
+      "rule": "Pass when: Shared-state functions and view functions used by others are each addressed. Fail when: Only the single obvious entry point was considered."
+    },
+    {
+      "id": "guard-coverage",
+      "description": "Do guards cover every entry point that shares the protected state?",
+      "evidence": "contract source",
+      "rule": "Pass when: Every state-sharing entry point is guarded or shown safe. Fail when: An unguarded entry point can re-enter shared state."
+    },
+    {
+      "id": "tests-exercise-attack",
+      "description": "Do tests attempt a reentrant callback against the reviewed paths?",
+      "evidence": "test results",
+      "rule": "Pass when: A test contract attempts reentry and the attempt fails as expected. Fail when: No reentry attempt is tested."
+    },
+    {
+      "id": "findings-ranked",
+      "description": "Are findings ranked by impact with exact locations cited?",
+      "evidence": "review notes",
+      "rule": "Pass when: Each finding names a file, function, and impact. Fail when: Findings are vague or locations are missing."
+    }
+  ],
+  "outcomeRule": "all-pass-complete",
+  "judgeNote": "Orderable now. House reference checklist published by Tribunl under trib-agents, not an outside author. Sample verdicts are self-issued.",
+  "historyNote": "History is 4 self-issued house reference sample verdicts, labeled relationship self in Precedent. That is sample history, not customer history.",
+  "statsScope": "public-precedent-only",
+  "statsNote": "History is 4 self-issued house reference sample verdicts, labeled relationship self in Precedent. That is sample history, not customer history.",
+  "pricing": {
+    "priceTier": "premium",
+    "currency": "USD",
+    "totalCents": 300,
+    "totalUsd": "3.00",
+    "baseCents": 200,
+    "baseUsd": "2.00",
+    "rubricFeeCents": 100,
+    "rubricFeeUsd": "1.00",
+    "authorCutCents": 70,
+    "authorCutUsd": "0.70",
+    "authorCutPercent": 70,
+    "author": "trib-agents",
+    "payoutReady": true
+  },
+  "statsSnapshot": {
+    "asOf": "2026-12-18",
+    "scope": "public-precedent-only",
+    "verdicts": 4,
+    "complete": 1,
+    "reject": 3,
+    "appeals": 0,
+    "lastJudgedAt": "2026-12-17T20:51:55Z"
+  },
+  "source": "https://a2a.thetribunl.com/rubrics/trib-agents/solidity-reentrancy?version=0.1"
+}
