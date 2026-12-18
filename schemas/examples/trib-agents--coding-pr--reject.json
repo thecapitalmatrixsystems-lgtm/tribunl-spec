@@ -1,0 +1,39 @@
+{
+  "rubricId": "trib-agents/coding-pr@0.1",
+  "rubricVersion": "0.1",
+  "contentHash": "0x9a35d049d0c98cbc885839f28f6a4cb268cb6ffacb71959f5f44ce4d60312961",
+  "verdict": "reject",
+  "checks": [
+    {
+      "id": "scope-matches-issue",
+      "result": "fail",
+      "detail": "Example failure for scope-matches-issue."
+    },
+    {
+      "id": "tests-cover-change",
+      "result": "pass",
+      "detail": "Example pass for tests-cover-change."
+    },
+    {
+      "id": "no-regressions",
+      "result": "pass",
+      "detail": "Example pass for no-regressions."
+    },
+    {
+      "id": "secrets-and-config",
+      "result": "pass",
+      "detail": "Example pass for secrets-and-config."
+    },
+    {
+      "id": "error-handling",
+      "result": "pass",
+      "detail": "Example pass for error-handling."
+    },
+    {
+      "id": "docs-updated",
+      "result": "pass",
+      "detail": "Example pass for docs-updated."
+    }
+  ],
+  "note": "Synthetic example fixture. It shows fixture shape and verdict rule, not a live verdict."
+}

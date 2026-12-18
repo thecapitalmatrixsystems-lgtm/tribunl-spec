@@ -1,0 +1,34 @@
+{
+  "rubricId": "tribunl/b2b@b2b-0.1",
+  "rubricVersion": "b2b-0.1",
+  "contentHash": "0x4bd8ae1b0b08ec326825f13cecc52d7874d0b0d615c22d886fe474e20801265e",
+  "verdict": "complete",
+  "checks": [
+    {
+      "id": "order-items-match",
+      "result": "pass",
+      "detail": "Example pass for order-items-match."
+    },
+    {
+      "id": "price-recomputed",
+      "result": "pass",
+      "detail": "Example pass for price-recomputed."
+    },
+    {
+      "id": "delivery-confirmed",
+      "result": "pass",
+      "detail": "Example pass for delivery-confirmed."
+    },
+    {
+      "id": "documents-live",
+      "result": "pass",
+      "detail": "Example pass for documents-live."
+    },
+    {
+      "id": "discrepancies-flagged",
+      "result": "pass",
+      "detail": "Example pass for discrepancies-flagged."
+    }
+  ],
+  "note": "Synthetic example fixture. It shows fixture shape and verdict rule, not a live verdict."
+}

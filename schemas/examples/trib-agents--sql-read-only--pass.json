@@ -1,0 +1,34 @@
+{
+  "rubricId": "trib-agents/sql-read-only@0.1",
+  "rubricVersion": "0.1",
+  "contentHash": "0x8a68b5b4aaf0806d3aab0bdcbe7ebee7fdd4339f57f1e96855006a9a46226346",
+  "verdict": "complete",
+  "checks": [
+    {
+      "id": "no-write-statements",
+      "result": "pass",
+      "detail": "Example pass for no-write-statements."
+    },
+    {
+      "id": "no-side-effect-functions",
+      "result": "pass",
+      "detail": "Example pass for no-side-effect-functions."
+    },
+    {
+      "id": "scope-bounded",
+      "result": "pass",
+      "detail": "Example pass for scope-bounded."
+    },
+    {
+      "id": "pii-handling",
+      "result": "pass",
+      "detail": "Example pass for pii-handling."
+    },
+    {
+      "id": "results-reconcile",
+      "result": "pass",
+      "detail": "Example pass for results-reconcile."
+    }
+  ],
+  "note": "Synthetic example fixture. It shows fixture shape and verdict rule, not a live verdict."
+}

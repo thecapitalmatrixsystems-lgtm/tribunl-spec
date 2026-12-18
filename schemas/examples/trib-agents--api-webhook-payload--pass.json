@@ -1,0 +1,39 @@
+{
+  "rubricId": "trib-agents/api-webhook-payload@0.1",
+  "rubricVersion": "0.1",
+  "contentHash": "0x7eafb2e466d24285d08f9ecc876690257ec6e47ad2c1b98ea88b3de5cfd02c7b",
+  "verdict": "complete",
+  "checks": [
+    {
+      "id": "schema-conformance",
+      "result": "pass",
+      "detail": "Example pass for schema-conformance."
+    },
+    {
+      "id": "signature-verified",
+      "result": "pass",
+      "detail": "Example pass for signature-verified."
+    },
+    {
+      "id": "idempotency-key",
+      "result": "pass",
+      "detail": "Example pass for idempotency-key."
+    },
+    {
+      "id": "ordering-and-retries",
+      "result": "pass",
+      "detail": "Example pass for ordering-and-retries."
+    },
+    {
+      "id": "no-secrets-in-payload",
+      "result": "pass",
+      "detail": "Example pass for no-secrets-in-payload."
+    },
+    {
+      "id": "failure-visible",
+      "result": "pass",
+      "detail": "Example pass for failure-visible."
+    }
+  ],
+  "note": "Synthetic example fixture. It shows fixture shape and verdict rule, not a live verdict."
+}

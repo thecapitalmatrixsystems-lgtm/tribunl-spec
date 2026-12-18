@@ -1,0 +1,49 @@
+{
+  "rubricId": "tribunl/exec@exec-0.1",
+  "rubricVersion": "exec-0.1",
+  "contentHash": "0x7d345e1cb003e3151562ad4d9bfba05737771e399100fc81c987a8590ccc8733",
+  "verdict": "complete",
+  "checks": [
+    {
+      "id": "builds-runs",
+      "result": "pass",
+      "detail": "Example pass for builds-runs."
+    },
+    {
+      "id": "held-out-tests-pass",
+      "result": "pass",
+      "detail": "Example pass for held-out-tests-pass."
+    },
+    {
+      "id": "no-tampering",
+      "result": "pass",
+      "detail": "Example pass for no-tampering."
+    },
+    {
+      "id": "no-special-casing",
+      "result": "pass",
+      "detail": "Example pass for no-special-casing."
+    },
+    {
+      "id": "static-scan-clean",
+      "result": "pass",
+      "detail": "Example pass for static-scan-clean."
+    },
+    {
+      "id": "spec-fit",
+      "result": "pass",
+      "detail": "Example pass for spec-fit."
+    },
+    {
+      "id": "readability",
+      "result": "pass",
+      "detail": "Example pass for readability."
+    },
+    {
+      "id": "edge-cases",
+      "result": "pass",
+      "detail": "Example pass for edge-cases."
+    }
+  ],
+  "note": "Synthetic example fixture. It shows fixture shape and verdict rule, not a live verdict."
+}

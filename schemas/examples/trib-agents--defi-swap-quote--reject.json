@@ -1,0 +1,39 @@
+{
+  "rubricId": "trib-agents/defi-swap-quote@0.1",
+  "rubricVersion": "0.1",
+  "contentHash": "0x5f3be13eb0ca4a15615de8608d2d7d95c27e5afa4d78b7337c788524c672ae29",
+  "verdict": "reject",
+  "checks": [
+    {
+      "id": "quote-inputs-stated",
+      "result": "fail",
+      "detail": "Example failure for quote-inputs-stated."
+    },
+    {
+      "id": "price-recomputed",
+      "result": "pass",
+      "detail": "Example pass for price-recomputed."
+    },
+    {
+      "id": "slippage-bound",
+      "result": "pass",
+      "detail": "Example pass for slippage-bound."
+    },
+    {
+      "id": "fees-itemized",
+      "result": "pass",
+      "detail": "Example pass for fees-itemized."
+    },
+    {
+      "id": "settlement-matches",
+      "result": "pass",
+      "detail": "Example pass for settlement-matches."
+    },
+    {
+      "id": "stale-quote-flagged",
+      "result": "pass",
+      "detail": "Example pass for stale-quote-flagged."
+    }
+  ],
+  "note": "Synthetic example fixture. It shows fixture shape and verdict rule, not a live verdict."
+}

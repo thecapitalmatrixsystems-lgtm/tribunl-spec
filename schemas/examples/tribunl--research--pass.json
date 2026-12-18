@@ -1,0 +1,34 @@
+{
+  "rubricId": "tribunl/research@0.2",
+  "rubricVersion": "0.2",
+  "contentHash": "0x8fdd84890f02c9fec8a89394d2918cdeb92ce351844330793b088ad7f2d783d4",
+  "verdict": "complete",
+  "checks": [
+    {
+      "id": "claims-cited",
+      "result": "pass",
+      "detail": "Example pass for claims-cited."
+    },
+    {
+      "id": "sources-live",
+      "result": "pass",
+      "detail": "Example pass for sources-live."
+    },
+    {
+      "id": "numbers-recomputed",
+      "result": "pass",
+      "detail": "Example pass for numbers-recomputed."
+    },
+    {
+      "id": "dates-figures-match",
+      "result": "pass",
+      "detail": "Example pass for dates-figures-match."
+    },
+    {
+      "id": "contradictions-flagged",
+      "result": "pass",
+      "detail": "Example pass for contradictions-flagged."
+    }
+  ],
+  "note": "Synthetic example fixture. It shows fixture shape and verdict rule, not a live verdict."
+}

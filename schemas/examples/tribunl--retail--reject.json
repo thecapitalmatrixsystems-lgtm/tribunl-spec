@@ -1,0 +1,34 @@
+{
+  "rubricId": "tribunl/retail@retail-0.1",
+  "rubricVersion": "retail-0.1",
+  "contentHash": "0xc42fb028f44512728f6eaf2e7cea986766632c31a6a5818f44efa06191b14339",
+  "verdict": "reject",
+  "checks": [
+    {
+      "id": "evidence-cited-and-live",
+      "result": "fail",
+      "detail": "Example failure for evidence-cited-and-live."
+    },
+    {
+      "id": "product-as-listed",
+      "result": "pass",
+      "detail": "Example pass for product-as-listed."
+    },
+    {
+      "id": "price-as-charged",
+      "result": "pass",
+      "detail": "Example pass for price-as-charged."
+    },
+    {
+      "id": "shipping-as-promised",
+      "result": "pass",
+      "detail": "Example pass for shipping-as-promised."
+    },
+    {
+      "id": "discrepancies-flagged",
+      "result": "pass",
+      "detail": "Example pass for discrepancies-flagged."
+    }
+  ],
+  "note": "Synthetic example fixture. It shows fixture shape and verdict rule, not a live verdict."
+}

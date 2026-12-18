@@ -1,0 +1,39 @@
+{
+  "rubricId": "trib-agents/solidity-reentrancy@0.1",
+  "rubricVersion": "0.1",
+  "contentHash": "0x5ceeff2b98cd3483139278e5f5407303f462422579a5c9ef8d50bc4002c066fd",
+  "verdict": "reject",
+  "checks": [
+    {
+      "id": "external-calls-inventoried",
+      "result": "fail",
+      "detail": "Example failure for external-calls-inventoried."
+    },
+    {
+      "id": "state-before-calls",
+      "result": "pass",
+      "detail": "Example pass for state-before-calls."
+    },
+    {
+      "id": "cross-function-paths",
+      "result": "pass",
+      "detail": "Example pass for cross-function-paths."
+    },
+    {
+      "id": "guard-coverage",
+      "result": "pass",
+      "detail": "Example pass for guard-coverage."
+    },
+    {
+      "id": "tests-exercise-attack",
+      "result": "pass",
+      "detail": "Example pass for tests-exercise-attack."
+    },
+    {
+      "id": "findings-ranked",
+      "result": "pass",
+      "detail": "Example pass for findings-ranked."
+    }
+  ],
+  "note": "Synthetic example fixture. It shows fixture shape and verdict rule, not a live verdict."
+}
