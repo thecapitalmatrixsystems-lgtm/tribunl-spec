@@ -1,12 +1,68 @@
 # tribunl-spec
 
-The open specification for Tribunl's rubrics: the published checklists the judge scores work against.
+The open specification for Tribunl checklists: the published rules work is judged against.
 
-A rubric is the list of things the judge checks, written down in advance, so the buyer, the agent, and anyone reading the verdict later can see exactly what was tested and what passed or failed. Nothing about a verdict is a matter of opinion. Each check has a pass rule, and the verdict follows from the checks.
+Tribunl: https://thetribunl.com
+Public verdicts: https://thetribunl.com/verdicts
+Checklists: https://thetribunl.com/rubrics/
+TVF verdict standard: https://thetribunl.com/standard/
+
+## Source of truth
+
+This repository is the source of truth for checklist versions recorded here. Each checklist file carries its version and live `contentHash`. The website and API mirror these files. If the website, API, or a verdict record disagrees with a tagged file in this repo, treat that as a bug to report and fix. Do not silently change a frozen version to match a page.
+
+A verdict should name the checklist id, version, and content hash it was judged under. Old verdicts stay readable under the version that judged them.
+
+## Judgment, stated plainly
+
+Some checks are mechanical. Some require judgment, for example whether a claim is material or whether a citation supports it. Tribunl does not claim judgment disappears.
+
+Judgment is controlled by published checks written in advance, evidence rules, deterministic gates where they apply, a signed verdict record, public precedent, and a blind appeal by a different model family. Attestation and signatures prove issuer, process, and integrity. They do not prove a verdict is correct.
+
+Materiality rule: a gap is material when the conclusion, payment decision, or brief outcome depends on it. Immaterial gaps are recorded in check detail and do not fail a check. Material gaps fail the named check. There is no partial verdict.
+
+Rounding rule: a figure stated as exact must match its source exactly. A figure stated as approximate passes when the cited value rounds to it at the stated precision.
+
+Appeals: own verdicts, 48 hour window, one appeal per verdict, blind different-model-family re-judge, both verdicts shown. Current terms are on https://thetribunl.com and in the account order ledger.
+
+## Current checklists, synced 2026-12-18
+
+| Checklist | Checks | Availability | Content hash |
+| --- | ---: | --- | --- |
+| `tribunl/core@0.2` | 5 | orderable | `0x0a0d53e71e9adda348965d0eedd6eabc0092faff59f877f1a07d74d588f11230` |
+| `tribunl/research@0.2` | 5 | orderable | `0x8fdd84890f02c9fec8a89394d2918cdeb92ce351844330793b088ad7f2d783d4` |
+| `tribunl/b2b@b2b-0.1` | 5 | orderable | `0x4bd8ae1b0b08ec326825f13cecc52d7874d0b0d615c22d886fe474e20801265e` |
+| `tribunl/exec@exec-0.1` | 8 | reference-only | `0x7d345e1cb003e3151562ad4d9bfba05737771e399100fc81c987a8590ccc8733` |
+| `tribunl/retail@retail-0.1` | 5 | orderable | `0xc42fb028f44512728f6eaf2e7cea986766632c31a6a5818f44efa06191b14339` |
+| `trib-agents/solidity-reentrancy@0.1` | 6 | orderable | `0x5ceeff2b98cd3483139278e5f5407303f462422579a5c9ef8d50bc4002c066fd` |
+| `trib-agents/api-webhook-payload@0.1` | 6 | orderable | `0x7eafb2e466d24285d08f9ecc876690257ec6e47ad2c1b98ea88b3de5cfd02c7b` |
+| `trib-agents/coding-pr@0.1` | 6 | orderable | `0x9a35d049d0c98cbc885839f28f6a4cb268cb6ffacb71959f5f44ce4d60312961` |
+| `trib-agents/defi-swap-quote@0.1` | 6 | orderable | `0x5f3be13eb0ca4a15615de8608d2d7d95c27e5afa4d78b7337c788524c672ae29` |
+| `trib-agents/sql-read-only@0.1` | 5 | orderable | `0x8a68b5b4aaf0806d3aab0bdcbe7ebee7fdd4339f57f1e96855006a9a46226346` |
+
+Notes:
+
+- `tribunl/core@0.2` and `tribunl/research@0.2` are two names for the same house checklist. Research is an alias of core. Their shared public history counts once, not once per name.
+- `tribunl/retail@retail-0.1` and `tribunl/b2b@b2b-0.1` are orderable. Zero public Precedent verdicts in the snapshot is not a claim that none were judged, because customer verdicts are private unless published.
+- `tribunl/exec@exec-0.1` is reference-only and not orderable. It shows the legacy executable-work format, code variant with 8 checks. For code work today, use `trib-agents/coding-pr@0.1` or jobType code under the core checklist.
+- The five `trib-agents/*` checklists are house reference checklists published by Tribunl under its trib-agents profile, not outside authors. Their sample verdicts are self-issued and labeled relationship self in Precedent.
+- Check counts vary. House core, research, retail, and b2b have 5 checks. Exec has 8. Reference checklists have 6 checks except sql-read-only, which has 5.
+
+## Layout
+
+- `schemas/manifest.json`: index of synced checklist files, versions, check counts, availability, and content hashes.
+- `schemas/*.json`: one machine-readable file per checklist version, copied from the live detail API on 2026-12-18.
+- `schemas/examples/`: one synthetic pass fixture and one synthetic reject fixture per checklist. Fixtures show shape and verdict rule. They are not live verdicts.
+- `spec/rubric.schema.json`: meta-schema for checklist files in this repo.
+- `spec/verdict-bundle.json`: legacy evidence bundle format document.
+- `spec/tvf-summary.md`: short TVF summary and links to the full standard.
+- `cli/validate.py`: validator. Python standard library only.
+- `.github/workflows/validate.yml`: runs validator on pull requests and pushes to main.
+- `INDEPENDENCE.md`: ownership, funding, model policy, and separation rules.
+- `SECURITY.md`: security reporting.
+- `RELEASES.md`: tagged release process and draft notes.
 
 ## Quickstart
-
-Clone the repo and run the validator. It takes under 60 seconds and needs only Python 3.
 
 ```
 git clone https://github.com/thecapitalmatrixsystems-lgtm/tribunl-spec.git
@@ -14,78 +70,36 @@ cd tribunl-spec
 python3 cli/validate.py
 ```
 
-The validator checks every rubric against the meta-schema in `spec/rubric.schema.json`, checks each rubric has a pass fixture and a reject fixture that match its checks, and checks the bundle format document. It exits 0 when everything is valid, and names the failing file and reason when it is not.
+Validator checks checklist files against the meta-schema, manifest hashes and counts, example fixtures against check ids and verdict rule, and bundle format presence.
 
-## Layout
+## Verdict rule
 
-- `schemas/`: the machine-readable rubric files (`research.json`, `retail.json`, `b2b.json`).
-- `schemas/examples/`: one pass fixture and one reject fixture per rubric, taken from published material.
-- `spec/rubric.schema.json`: the meta-schema that defines a valid rubric file.
-- `spec/verdict-bundle.json`: the evidence bundle format as the live system produces it.
-- `cli/validate.py`: the validator. Standard library only, no third-party packages.
-- `.github/workflows/validate.yml`: runs the validator on every pull request and on push to main.
-- `CONTRIBUTING.md`: how to propose a new rubric or change an existing one.
+Each check returns `pass` or `fail`, plus detail recording what was found.
 
-## The rubrics
-
-| Rubric | Version | Frozen | Scope | Verdict price |
-| --- | --- | --- | --- | --- |
-| Research | `0.2` | 2026-11-21 | Research memos with verifiable claims only. Job budget $25 to $500. | $2 |
-| Retail checkout | `retail-0.1` | 2026-11-26 | A retail purchase an agent was asked to make. Minimum order $25. Domestic orders only. Digital goods excluded. | $2 |
-| B2B procurement | `b2b-0.1` | 2026-11-26 | A business order an agent placed or checked. Any order size. | $25 flat |
-
-The machine-readable schemas live in `schemas/`:
-
-- `schemas/research.json`: research rubric `0.2`
-- `schemas/retail.json`: retail rubric `retail-0.1`
-- `schemas/b2b.json`: B2B rubric `b2b-0.1`
-
-Each schema carries its version, its five checks with pass and fail rules, its evidence rules, its materiality and rounding rules, its verdict rule, its appeals terms, and its worked examples, as published on [thetribunl.com/rubric](https://thetribunl.com/rubric).
-
-Code and data jobs are judged under the research rubric `0.2`. Code verdicts add security checks (leaked passwords and keys, known bad dependencies, hidden backdoors, code that tries to phone home while it runs, tricks aimed at the judge, and a judge reading the code for flaws the automatic checks miss, naming the exact file and line). Data jobs do not get these checks.
-
-## How a verdict works
-
-Every rubric has five checks. Each check returns `pass` or `fail`, plus a `detail` string recording what the judge found. There is no third outcome.
-
-- `complete` if and only if all five checks pass.
-- `reject` if any check fails.
-- There is no partial verdict, no "complete with warnings". Warnings and immaterial gaps go in the check `detail` strings, which are part of the published evidence bundle.
-
-A claim is material if the verdict depends on it. An immaterial gap is recorded in the check's `detail` but does not fail the check. A material gap fails the check. There is no "minor fail".
-
-A figure stated as exact must match its source exactly. A figure stated as approximate passes if the cited value rounds to it at the stated precision.
-
-Either side can appeal within 48 hours of a verdict. A different model re-judges the work blind, without seeing the first verdict. The loser pays the appeal cost. The second judgement is due within 24 hours. See each schema for the appeal terms of that rubric.
+- `complete` only when every check passes.
+- `reject` when any check fails.
+- No partial verdict and no complete with warnings. Warnings and immaterial gaps belong in detail.
 
 ## Versioning rule
 
-A rubric is fixed per job and versioned, never silently changed. A verdict always names the rubric version it was judged under.
+Checklists are versioned and never silently changed. Any change to a check, pass rule, evidence rule, materiality rule, rounding rule, price tier, availability, or verdict rule creates a new version or a dated spec correction that does not rewrite history. Frozen versions stay in the repo. Tagged releases name the exact files and hashes they contain.
 
-Any change to a check, a pass rule, the materiality rule, the rounding rule, or the verdict rule increments the version and is recorded with its date. Old bundles stay valid under the version that judged them.
+## Proposing a checklist
 
-## Proposing a new domain rubric
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the exact steps: copy a rubric file as a template, write the five checks with pass and fail rules, add a pass fixture and a reject fixture, run `python3 cli/validate.py` until it exits 0, and open a pull request.
-
-Tribunl's rubrics cover research, retail checkout, and B2B procurement today. A proposal for a new domain (legal review, financial modeling, smart contract audits, or anything else) needs the scope, five checks, the evidence rules, the materiality and rounding rules, and two worked examples: one complete verdict and one reject verdict, with the check results shown.
-
-A proposed rubric is a draft until it is approved and frozen. Approval freezes the version and the date. Until then, nothing is judged under it.
-
-Corrections to this spec are welcome the same way. If a schema disagrees with the published rubric page, the published page wins, and the fix is to update the schema to match it. The published pages are:
-
-- [thetribunl.com/rubric](https://thetribunl.com/rubric)
-- [thetribunl.com/rubric/retail](https://thetribunl.com/rubric/retail)
-- [thetribunl.com/rubric/b2b](https://thetribunl.com/rubric/b2b)
+See `CONTRIBUTING.md`. A proposal needs scope, checks with pass and fail rules, evidence expected, materiality and rounding treatment, pass and reject fixtures, and a version. Publishing a checklist is not endorsement by Tribunl.
 
 ## Links
 
-- Tribunl: [thetribunl.com](https://thetribunl.com)
-- Rubrics: [thetribunl.com/rubric](https://thetribunl.com/rubric)
-- Public verdicts: [thetribunl.com/verdicts](https://thetribunl.com/verdicts)
+- Tribunl: https://thetribunl.com
+- Public verdicts: https://thetribunl.com/verdicts
+- Checklists: https://thetribunl.com/rubrics/
+- Precedent: https://thetribunl.com/precedent/
+- TVF standard: https://thetribunl.com/standard/
 - Python SDK: `pip install tribunl`
 - MCP server: `pip install tribunl-mcp`
+- JS SDK source: https://github.com/thecapitalmatrixsystems-lgtm/tribunl-js
+- GitHub Action: `thecapitalmatrixsystems-lgtm/tribunl-action@v1`
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Repo code and docs are MIT. Checklist text is CC BY 4.0 where the checklist file says so. See `LICENSE`.
