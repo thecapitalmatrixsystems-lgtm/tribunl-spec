@@ -1,1 +1,134 @@
-{"$id":"https://thetribunl.com/spec/verdict-bundle.json","$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"description":"The evidence bundle format as the live system actually produces it. Bundle format version 0.1 (2026-11-18). The shape is unchanged by rubric v0.2; only the rubricVersion value moves. Sources: the judge bundle builder (clockwork_judge/bundle.py), the bridge bundle validator (a2a-bridge/step4/bundle_validation.py), and the evidence bundle schema in the evaluator (evidence-bundle-schema.md). One bundle per verdict. The bundle is the evidence. The leaf is the commitment to the bundle. The Merkle root is the commitment to the day's leaves. The CVM result wraps the bundle with three more fields that live outside it: verdict (repeated from the bundle), leaf (0x-prefixed 32-byte hex), and reasonHash (0x-prefixed 32-byte hex). attestationQuoteHash appears both in the bundle and at the result level. A zero attestationQuoteHash is legal in worked examples and simulator fixtures only. A live bundle must carry the real TEE quote hash, and a zero-quote bundle cannot enter a daily root. Note on score: the b2b-0.1 rubric page states the bundle carries a score out of 100. The judge's bundle builder as read does not emit a score field, and the bridge validator does not check for one, so do not rely on a score field being present in a bundle.","properties":{"acpContract":{"description":"The ACP contract the job lives on.","pattern":"^0x[0-9a-fA-F]{40}$","type":"string"},"attestationQuoteHash":{"description":"keccak256 of the TEE attestation quote. Zero hash (0x plus 64 zeros) in worked examples and simulator fixtures only. A live bundle must carry the real quote hash.","pattern":"^0x[0-9a-fA-F]{64}$","type":"string"},"chainId":{"description":"84532 on testnet (Base Sepolia).","type":"integer"},"checks":{"description":"Exactly the five rubric checks, in rubric order, for 0.1, 0.2, retail-0.1, and b2b-0.1. For exec-0.1: 8 checks for code jobs, 7 for data jobs, keyed by jobType. Each entry is an object with id, result, and detail. Result is pass or fail. For exec-0.1, an LLM check may be not_run in a provisional bundle, which can never be a final complete. Detail is a non-empty string recording what the judge found.","items":{"properties":{"detail":{"minLength":1,"type":"string"},"id":{"type":"string"},"result":{"enum":["pass","fail","not_run"],"type":"string"}},"required":["id","result","detail"],"type":"object"},"type":"array"},"evaluator":{"description":"The evaluator agent's registered address.","pattern":"^0x[0-9a-fA-F]{40}$","type":"string"},"evidenceHash":{"description":"keccak256 of the canonical JSON of the bundle WITHOUT the evidenceHash field. Canonical form: object keys sorted ascending in byte order, separators (',', ':') with no spaces, UTF-8, no trailing newline. Arrays keep their order. The published bundle carries the computed evidenceHash as a field so a verifier can recompute it from the other fields.","pattern":"^0x[0-9a-fA-F]{64}$","type":"string"},"jobId":{"description":"The job id. In the leaf it is encoded as uint256.","type":"integer"},"jobType":{"description":"Present only on exec-0.1 bundles. Names whether the job was a code job (8 checks) or a data job (7 checks).","enum":["code","data"],"type":"string"},"judgedAt":{"description":"ISO-8601 UTC timestamp, for example 2026-11-18T12:00:00Z. In the leaf it is encoded as judgedAtUnix, seconds since epoch.","type":"string"},"rubricVersion":{"description":"The rubric version that judged the job. 0.1 on bundles judged before 2026-11-21, 0.2 on research bundles after that date, retail-0.1 and b2b-0.1 on their rubrics, exec-0.1 on code and data bundles.","enum":["0.1","0.2","retail-0.1","b2b-0.1","exec-0.1"],"type":"string"},"toolOutputs":{"description":"One entry per tool call the judge made, in call order. Each entry is an object with tool (the tool name, fetch for a source retrieval), inputHash (keccak256 of the tool input; for fetch, the source URL as UTF-8), and outputHash (keccak256 of the tool output; for fetch, the retrieved text, or the HTTP status line plus retrieval timestamp if the fetch failed). Hashes are 0x-prefixed 32-byte hex.","items":{"properties":{"inputHash":{"pattern":"^0x[0-9a-fA-F]{64}$","type":"string"},"outputHash":{"pattern":"^0x[0-9a-fA-F]{64}$","type":"string"},"tool":{"type":"string"}},"required":["tool","inputHash","outputHash"],"type":"object"},"type":"array"},"verdict":{"description":"The judge's signed answer. Complete if and only if all checks pass. Reject if any check fails.","enum":["complete","reject"],"type":"string"},"wouldBeFeeUsd":{"description":"The fee this verdict would have charged. It must pair with the rubric: 2.00 for 0.2 and retail-0.1, 25.00 for b2b-0.1. Recorded, not charged, on testnet.","type":"number"}},"required":["jobId","acpContract","chainId","evaluator","rubricVersion","verdict","checks","toolOutputs","attestationQuoteHash","evidenceHash","judgedAt","wouldBeFeeUsd"],"title":"Tribunl evidence bundle","type":"object"}
+{
+  "$id": "https://thetribunl.com/spec/verdict-bundle.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Legacy evidence bundle format document, synced 2026-12-18. Current TVF records and trust rules live at https://thetribunl.com/standard/. Public verdicts: https://thetribunl.com/verdicts. One bundle per verdict. The bundle is evidence, the leaf commits to the bundle, and the Merkle root commits to epoch leaves. Check counts vary by checklist version.",
+  "properties": {
+    "acpContract": {
+      "description": "The ACP contract the job lives on.",
+      "pattern": "^0x[0-9a-fA-F]{40}$",
+      "type": "string"
+    },
+    "attestationQuoteHash": {
+      "description": "keccak256 of the TEE attestation quote. Zero hash (0x plus 64 zeros) in worked examples and simulator fixtures only. A live bundle must carry the real quote hash.",
+      "pattern": "^0x[0-9a-fA-F]{64}$",
+      "type": "string"
+    },
+    "chainId": {
+      "description": "8453 on Base mainnet for current evidence. Older testnet bundles may carry 84532.",
+      "type": "integer"
+    },
+    "checks": {
+      "description": "Check entries in checklist order. Counts vary by checklist version: house core, research, retail, and b2b have 5, exec code variant has 8, reference checklists have 5 or 6. Each entry has id, result, and detail.",
+      "items": {
+        "properties": {
+          "detail": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "fail",
+              "not_run"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "result",
+          "detail"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "evaluator": {
+      "description": "The evaluator agent's registered address.",
+      "pattern": "^0x[0-9a-fA-F]{40}$",
+      "type": "string"
+    },
+    "evidenceHash": {
+      "description": "keccak256 of the canonical JSON of the bundle WITHOUT the evidenceHash field. Canonical form: object keys sorted ascending in byte order, separators (',', ':') with no spaces, UTF-8, no trailing newline. Arrays keep their order. The published bundle carries the computed evidenceHash as a field so a verifier can recompute it from the other fields.",
+      "pattern": "^0x[0-9a-fA-F]{64}$",
+      "type": "string"
+    },
+    "jobId": {
+      "description": "The job id. In the leaf it is encoded as uint256.",
+      "type": "integer"
+    },
+    "jobType": {
+      "description": "Present only on exec-0.1 bundles. Names whether the job was a code job (8 checks) or a data job (7 checks).",
+      "enum": [
+        "code",
+        "data"
+      ],
+      "type": "string"
+    },
+    "judgedAt": {
+      "description": "ISO-8601 UTC timestamp, for example 2026-11-18T12:00:00Z. In the leaf it is encoded as judgedAtUnix, seconds since epoch.",
+      "type": "string"
+    },
+    "rubricVersion": {
+      "description": "Checklist version that judged the job, for example 0.2, retail-0.1, b2b-0.1, exec-0.1, or an author checklist version.",
+      "type": "string"
+    },
+    "toolOutputs": {
+      "description": "One entry per tool call the judge made, in call order. Each entry is an object with tool (the tool name, fetch for a source retrieval), inputHash (keccak256 of the tool input; for fetch, the source URL as UTF-8), and outputHash (keccak256 of the tool output; for fetch, the retrieved text, or the HTTP status line plus retrieval timestamp if the fetch failed). Hashes are 0x-prefixed 32-byte hex.",
+      "items": {
+        "properties": {
+          "inputHash": {
+            "pattern": "^0x[0-9a-fA-F]{64}$",
+            "type": "string"
+          },
+          "outputHash": {
+            "pattern": "^0x[0-9a-fA-F]{64}$",
+            "type": "string"
+          },
+          "tool": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool",
+          "inputHash",
+          "outputHash"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "verdict": {
+      "description": "The judge's signed answer. Complete if and only if all checks pass. Reject if any check fails.",
+      "enum": [
+        "complete",
+        "reject"
+      ],
+      "type": "string"
+    },
+    "wouldBeFeeUsd": {
+      "description": "Fee recorded for the verdict where the legacy bundle carries it. Current pricing is published at https://thetribunl.com.",
+      "type": "number"
+    }
+  },
+  "required": [
+    "jobId",
+    "acpContract",
+    "chainId",
+    "evaluator",
+    "rubricVersion",
+    "verdict",
+    "checks",
+    "toolOutputs",
+    "attestationQuoteHash",
+    "evidenceHash",
+    "judgedAt",
+    "wouldBeFeeUsd"
+  ],
+  "title": "Tribunl evidence bundle",
+  "type": "object"
+}
