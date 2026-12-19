@@ -71,7 +71,7 @@ Notes:
 ## Quickstart
 
 ```
-git clone https://github.com/thecapitalmatrixsystems-lgtm/tribunl-spec.git
+git clone https://github.com/tribunl/tribunl-spec.git
 cd tribunl-spec
 python3 cli/validate.py
 ```
@@ -103,8 +103,8 @@ See `CONTRIBUTING.md`. A proposal needs scope, checks with pass and fail rules, 
 - TVF standard: https://thetribunl.com/standard/
 - Python SDK: `pip install tribunl`
 - MCP server: `pip install tribunl-mcp`
-- JS SDK source: https://github.com/thecapitalmatrixsystems-lgtm/tribunl-js
-- GitHub Action: `thecapitalmatrixsystems-lgtm/tribunl-action@v1`
+- JS SDK source: https://github.com/tribunl/tribunl-js
+- GitHub Action: `tribunl/tribunl-action@v1`
 
 ## License
 
