@@ -109,3 +109,11 @@ See `CONTRIBUTING.md`. A proposal needs scope, checks with pass and fail rules, 
 ## License
 
 Repo code and docs are MIT. Checklist text is CC BY 4.0 where the checklist file says so. See `LICENSE`.
+
+
+## Pay on Complete
+
+Lock payment on your rail. Tribunl judges delivered work against the pinned checklist. Complete releases. Reject holds for revision, refund, or dispute under rail rules. Rail or parties hold funds. Tribunl never holds funds, no take rate. ACP escrow first, proven Base mainnet.
+
+Guide: https://thetribunl.com/pay-on-complete/
+Past verdicts: https://thetribunl.com/verdicts/
